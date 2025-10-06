@@ -1,26 +1,31 @@
-import React from 'react';
-import logo from './logo.svg';
-import './App.css';
+// src/App.tsx
+import React from "react";
+import { BrowserRouter as Router, Routes, Route, Link } from "react-router-dom";
+import CountriesList from "./components/Countries/CountriesList";
+import CountryDetail from "./components/Countries/CountryDetail";
+import CurrencyConverter from "./components/Currency/CurrencyConverter";
+import MovieList from "./components/Movies/MovieList";
+import MovieDetail from "./components/Movies/MovieDetail";
 
-function App() {
+const App: React.FC = () => {
   return (
-    <div className="App">
-      <header className="App-header">
-        <img src={logo} className="App-logo" alt="logo" />
-        <p>
-          Edit <code>src/App.tsx</code> and save to reload.
-        </p>
-        <a
-          className="App-link"
-          href="https://reactjs.org"
-          target="_blank"
-          rel="noopener noreferrer"
-        >
-          Learn React
-        </a>
-      </header>
-    </div>
+    <Router>
+      <nav>
+        <Link to="/countries">Countries</Link> |{" "}
+        <Link to="/currency">Currency</Link> |{" "}
+        <Link to="/movies">Movies</Link>
+      </nav>
+      <Routes>
+        <Route path="/countries" element={<CountriesList />} />
+        <Route path="/countries/:name" element={<CountryDetail />} />
+
+        <Route path="/currency" element={<CurrencyConverter />} />
+
+        <Route path="/movies" element={<MovieList />} />
+        <Route path="/movies/:imdbID" element={<MovieDetail />} />
+      </Routes>
+    </Router>
   );
-}
+};
 
 export default App;
